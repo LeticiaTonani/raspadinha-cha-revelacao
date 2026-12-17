@@ -1,5 +1,4 @@
-
-const { connectLambda, getStore } = require("@netlify/blobs");
+// Atualizacao da configuracao do jogoconst { connectLambda, getStore } = require("@netlify/blobs");
 
 const lines = [
   [0,1,2],[3,4,5],[6,7,8],
