@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f0ea">
+<title>Chá Revelação — Benício ou Luiza?</title>
+<style>
+:root{--bg:#faf7f3;--ink:#51463f;--muted:#81766e;--line:#eadfd6;--green:#d9efdf;--greenInk:#226b43;--purple:#eee0fa;--purpleInk:#70449a;--card:#fff;--gold:#c39b69}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:620px;margin:auto;padding:22px 16px 44px}.hero{text-align:center;background:linear-gradient(135deg,#e3f1e5,#f0e4f7);border-radius:24px;padding:25px 18px;margin-bottom:18px}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#76685e}.heart{font-size:28px;margin:7px}.hero h1{font-family:Georgia,serif;font-size:clamp(27px,7vw,39px);line-height:1.12;margin:5px 0}.hero p{margin:9px 0 0;color:#665b54}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;margin:14px 0;box-shadow:0 5px 20px #725b4510}
+h2{font-size:18px;margin:0 0 10px}p{margin:8px 0}.muted{color:var(--muted);font-size:13px}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:390px;margin:16px auto}
+.tile{position:relative;aspect-ratio:1;border-radius:15px;overflow:hidden;background:#e7e3df;touch-action:none;box-shadow:inset 0 0 0 1px #d8d0c8}
+.under{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:25px;font-weight:800}
+.under small{font-size:10px;letter-spacing:.08em}.boy{background:var(--green);color:var(--greenInk)}.girl{background:var(--purple);color:var(--purpleInk)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.counter{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:14px}.message{text-align:center;min-height:74px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:14px;border-radius:14px;background:#f8f4ef}
+button,input{font:inherit}button{border:0;border-radius:12px;padding:12px 16px;font-weight:700;cursor:pointer;background:#75604f;color:white}button.secondary{background:#eee7e0;color:#594b40}button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:9px;flex-wrap:wrap}.row button{flex:1}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}
+.hidden{display:none!important}.admin-link{display:block;text-align:center;color:var(--muted);font-size:12px;margin:18px auto 0;text-decoration:underline;cursor:pointer;background:none;padding:5px}
+.notice{font-size:12px;color:var(--muted);text-align:center;margin-top:15px}
+.result{font-family:Georgia,serif;font-size:28px;font-weight:700}.admin-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+</style>
+</head>
+<body>
+<main>
+ <header class="hero"><div class="eyebrow">Um amor está chegando</div><div class="heart">♡</div><h1>Benício ou Luiza?</h1><p>Raspe os quadradinhos e descubra a surpresa!</p></header>
+ <section id="guest">
+  <div class="card"><div class="counter"><span>Encontre a sequência secreta</span><span id="count">0 de 9</span></div><p class="muted">Raspe os quadradinhos com o dedo. Quando completar a sequência, o nome do bebê será revelado. ❤️</p>
+   <div id="board" class="board" aria-label="Cartela de raspadinha"></div>
+   <div id="message" class="message" aria-live="polite">A surpresa está escondida! 💚💜</div>
+   <div class="row" style="margin-top:12px"><button class="secondary" id="resetGuest">Recomeçar cartela</button></div>
+  </div>
+ </section>
+ <section id="admin" class="hidden">
+  <div class="card">
+   <div class="admin-head"><h2>Área dos organizadores</h2><button class="secondary" id="logout" style="padding:8px 12px">Sair</button></div>
+   <p class="muted">Escolha o resultado verdadeiro e a sequência que deverá revelar a mensagem.</p>
+   <label for="gender">Resultado do chá revelação</label><select id="gender"><option value="boy">💚 Benício — menino</option><option value="girl">💜 Luiza — menina</option></select>
+   <label for="line">Sequência secreta</label><select id="line">
+    <option value="0">Primeira linha</option><option value="1">Segunda linha</option><option value="2">Terceira linha</option>
+    <option value="3">Primeira coluna</option><option value="4">Segunda coluna</option><option value="5">Terceira coluna</option>
+    <option value="6">Diagonal principal</option><option value="7">Diagonal inversa</option>
+   </select>
+   <div class="row" style="margin-top:15px"><button id="save">Salvar resultado secreto</button></div>
+   <p id="adminStatus" class="muted" aria-live="polite"></p>
+   <div class="card" style="background:#faf7f3;box-shadow:none"><b>Como funciona</b><p class="muted">O resultado fica guardado no servidor. A página pública recebe apenas o conteúdo de cada quadradinho quando ele é raspado. Não compartilhe a senha de administrador.</p></div>
+  </div>
+ </section>
+ <button class="admin-link" id="adminLink">Acesso dos organizadores</button>
+ <p class="notice">Feito com carinho para esse momento especial. ❤️</p>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+let revealed=new Map(), finished=false, password=null, sessionId=crypto.randomUUID();
+const api=async(body)=>{const r=await fetch('/.netlify/functions/game',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json().catch(()=>({error:'Resposta inválida do servidor'}));if(!r.ok)throw new Error(d.error||'Não foi possível concluir.');return d};
+function showAdmin(){ $('#guest').classList.add('hidden');$('#admin').classList.remove('hidden');$('#adminLink').classList.add('hidden');}
+function showGuest(){ $('#admin').classList.add('hidden');$('#guest').classList.remove('hidden');$('#adminLink').classList.remove('hidden');}
+$('#adminLink').onclick=async()=>{const p=prompt('Digite a senha dos organizadores:');if(!p)return;try{await api({action:'admin-check',password:p});password=p;showAdmin();$('#adminStatus').textContent='Acesso autorizado. Escolha o resultado e salve.';}catch(e){alert(e.message)}};
+$('#logout').onclick=()=>{password=null;showGuest()};
+$('#save').onclick=async()=>{if(!password)return;try{await api({action:'admin-set',password,gender:$('#gender').value,line:Number($('#line').value)});$('#adminStatus').textContent='Configuração salva! A cartela pública já está pronta.';resetBoard();}catch(e){$('#adminStatus').textContent=e.message}};
+function scratchCanvas(canvas,index){
+ const ctx=canvas.getContext('2d');const dpr=window.devicePixelRatio||1;const rect=canvas.getBoundingClientRect();canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;ctx.scale(dpr,dpr);
+ const g=ctx.createLinearGradient(0,0,rect.width,rect.height);g.addColorStop(0,'#bdb9b5');g.addColorStop(.45,'#f0eeeb');g.addColorStop(1,'#aaa6a1');ctx.fillStyle=g;ctx.fillRect(0,0,rect.width,rect.height);
+ ctx.fillStyle='#706962';ctx.font='700 11px system-ui';ctx.textAlign='center';ctx.fillText('RASPE AQUI',rect.width/2,rect.height/2+4);
+ let drawing=false,last=null;
+ function erase(e){const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;ctx.globalCompositeOperation='destination-out';ctx.beginPath();ctx.arc(x,y,17,0,Math.PI*2);ctx.fill();if(last){ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(x,y);ctx.lineWidth=34;ctx.lineCap='round';ctx.stroke()}last={x,y};}
+ canvas.addEventListener('pointerdown',e=>{if(finished||revealed.has(index))return;drawing=true;canvas.setPointerCapture(e.pointerId);erase(e)});
+ canvas.addEventListener('pointermove',e=>{if(drawing)erase(e)});
+ const stop=async()=>{if(!drawing)return;drawing=false;last=null;const a=ctx.getImageData(0,0,canvas.width,canvas.height).data;let clear=0,total=0;for(let p=3;p<a.length;p+=32){total++;if(a[p]<80)clear++}if(clear/total>.25)await reveal(index,canvas)};
+ canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);
+}
+async function reveal(index,canvas){
+ if(revealed.has(index)||finished)return;
+ try{const d=await api({action:'reveal',index,sessionId});revealed.set(index,d);canvas.style.opacity='0';$('#count').textContent=revealed.size+' de 9';
+ const el=$('#board').children[index].querySelector('.under');el.className='under '+(d.gender==='boy'?'boy':'girl');el.innerHTML='<span>'+(d.gender==='boy'?'💚':'💜')+'</span><small>'+(d.gender==='boy'?'BENÍCIO':'LUIZA')+'</small>';
+ if(d.complete){finished=true;const winner=d.result;const m=$('#message');m.style.background=winner==='boy'?'var(--green)':'var(--purple)';m.style.color=winner==='boy'?'var(--greenInk)':'var(--purpleInk)';m.innerHTML='<div class="result">'+(winner==='boy'?'É O BENÍCIO! 💚':'É A LUIZA! 💜')+'</div><b>'+(winner==='boy'?'Nosso príncipe está chegando!':'Nossa princesa está chegando!')+'</b><span>Nosso maior amor! ❤️</span>'}
+ }catch(e){alert(e.message)}
+}
+function resetBoard(){sessionId=crypto.randomUUID();revealed.clear();finished=false;$('#count').textContent='0 de 9';$('#message').className='message';$('#message').style='';$('#message').textContent='A surpresa está escondida! 💚💜';$('#board').innerHTML='';
+ for(let i=0;i<9;i++){const tile=document.createElement('div');tile.className='tile';const under=document.createElement('div');under.className='under';under.innerHTML='<span>♡</span><small>SEGREDO</small>';const c=document.createElement('canvas');tile.append(under,c);$('#board').append(tile);requestAnimationFrame(()=>scratchCanvas(c,i))}
+}
+$('#resetGuest').onclick=resetBoard;
+(async()=>{try{const r=await fetch('/.netlify/functions/game?action=status');if(!r.ok)throw 0;const d=await r.json();if(!d.configured)$('#message').textContent='O jogo ainda está sendo preparado pelos organizadores. Volte em instantes!';}catch(e){$('#message').textContent='Não foi possível conectar ao jogo. Tente atualizar a página.'}})();
+resetBoard();
+</script>
+</body></html>

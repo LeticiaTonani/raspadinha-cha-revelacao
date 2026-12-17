@@ -1,0 +1,24 @@
+# Raspadinha — Chá Revelação Benício ou Luiza
+
+## Publicação no Netlify
+
+Este projeto usa uma Netlify Function e Netlify Blobs para guardar a configuração no servidor. Por isso, **não publique apenas por Netlify Drop**: use um repositório Git conectado ao Netlify ou o Netlify CLI.
+
+1. Extraia o ZIP.
+2. Crie um repositório Git e envie todos os arquivos desta pasta.
+3. No Netlify, escolha **Add new site → Import an existing project** e conecte o repositório.
+4. O Netlify detectará `netlify.toml`. Publique o site.
+5. No painel do site, abra **Site configuration → Environment variables**.
+6. Crie `ADMIN_PASSWORD` com uma senha forte e exclusiva.
+7. Faça um novo deploy para aplicar a variável.
+8. Abra o endereço público do site. Entre em **Acesso dos organizadores**, informe a senha, escolha Benício ou Luiza e a sequência secreta e salve.
+9. Compartilhe o endereço principal com os convidados pelo WhatsApp.
+
+## Importante
+
+- A senha de administrador fica no servidor como variável de ambiente; não a coloque no HTML nem a compartilhe.
+- O resultado não é enviado na carga inicial da página pública: cada quadradinho solicita seu conteúdo à função quando é raspado.
+- A versão atual guarda um resultado global para o evento. Ao salvar uma nova configuração, a cartela global é reiniciada.
+- O endpoint público de raspagem não é um sistema antifraude contra alguém que tente chamar a função manualmente. Para um evento familiar, ele evita a exposição casual do resultado no HTML, mas não deve ser tratado como segurança de nível bancário.
+- O estado de quadradinhos revelados é compartilhado no evento; por isso, para vários convidados jogarem simultaneamente com cartelas independentes, seria necessário adicionar sessões individuais.
+- Teste o jogo em outro celular antes de divulgar o link.
