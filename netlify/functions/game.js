@@ -1,4 +1,3 @@
-
 // Configuração do jogo da raspadinha
 const { connectLambda, getStore } = require("@netlify/blobs");
 
