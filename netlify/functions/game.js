@@ -1,4 +1,4 @@
-// Configuração do jogo da raspadinha
+
 const { connectLambda, getStore } = require("@netlify/blobs");
 
 const lines = [
@@ -24,13 +24,15 @@ function makeBoard(gender, targetLine) {
     if (!target.every(i => ((mask >> i) & 1) === bit)) continue;
 
     const matches = lines.filter(line =>
-      line.every(i => ((mask >> i) & 1) === ((mask >> line[0]) & 1))
+      line.every(i =>
+        ((mask >> i) & 1) === ((mask >> line[0]) & 1)
+      )
     );
 
     if (matches.length === 1) return mask;
   }
 
-  throw new Error("Erro ao montar cartela");
+  throw new Error("Erro ao montar cartela.");
 }
 
 exports.handler = async (event) => {
@@ -57,7 +59,6 @@ exports.handler = async (event) => {
       if (!expected || body.password !== expected) {
         return json(401, { error: "Senha incorreta." });
       }
-
       return json(200, { ok: true });
     }
 
@@ -67,7 +68,7 @@ exports.handler = async (event) => {
       }
 
       if (
-        !["boy","girl"].includes(body.gender) ||
+        !["boy", "girl"].includes(body.gender) ||
         !Number.isInteger(body.line) ||
         body.line < 0 || body.line > 7
       ) {
@@ -102,26 +103,39 @@ exports.handler = async (event) => {
 
       const cfg = await store.get("config", { type: "json" });
 
-      if (!cfg) {
-        return json(409, { error: "Jogo não configurado." });
+      if (
+        !cfg ||
+        !Number.isInteger(cfg.line) ||
+        !lines[cfg.line] ||
+        !Number.isInteger(cfg.mask)
+      ) {
+        return json(409, { error: "Configuração inválida." });
       }
 
-      const gender = ((cfg.mask >> body.index) & 1) === 1
-        ? "boy" : "girl";
+      const gender =
+        ((cfg.mask >> body.index) & 1) === 1 ? "boy" : "girl";
 
       const key = "session-" + body.sessionId;
-      const reveals = (await store.get(key, { type: "json" })) || {};
 
-      reveals[String(body.index)] = gender;
+      const reveals =
+        (await store.get(key, { type: "json" })) || {};
+
+      reveals[String(body.index)] = true;
+
       await store.setJSON(key, reveals);
 
-      const complete = lines[cfg.line].every(
-        i => reveals[String(i)] === cfg.gender
-      );
+      const target = lines[cfg.line];
+
+      const progress = target.filter(
+        i => reveals[String(i)] === true
+      ).length;
+
+      const complete = progress === 3;
 
       return json(200, {
         gender,
         complete,
+        progress,
         result: complete ? cfg.gender : null
       });
     }
