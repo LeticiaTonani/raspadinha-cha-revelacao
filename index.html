@@ -1,112 +1,203 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chá Revelação — Benício ou Luiza?</title>
 <style>
-:root{--bg:#faf7f3;--ink:#51463f;--green:#d9efdf;--greenInk:#226b43;--purple:#eee0fa;--purpleInk:#70449a}
+:root{
+ --bg:#faf7f3;--ink:#51463f;
+ --green:#d9efdf;--greenInk:#226b43;
+ --purple:#eee0fa;--purpleInk:#70449a;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+body{
+ margin:0;background:var(--bg);color:var(--ink);
+ font:16px/1.45 system-ui,sans-serif
+}
 main{max-width:620px;margin:auto;padding:22px 16px 44px}
-.hero{text-align:center;background:linear-gradient(135deg,#e3f1e5,#f0e4f7);border-radius:24px;padding:25px 18px;margin-bottom:18px}
+.hero{
+ text-align:center;
+ background:linear-gradient(135deg,#e3f1e5,#f0e4f7);
+ border-radius:24px;padding:25px 18px;margin-bottom:18px
+}
 .hero h1{font-family:Georgia,serif;font-size:36px}
-.card{background:white;border:1px solid #eadfd6;border-radius:18px;padding:17px;margin:14px 0}
+.card{
+ background:white;border:1px solid #eadfd6;
+ border-radius:18px;padding:17px;margin:14px 0
+}
 .muted{color:#81766e;font-size:13px}
-.board{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:390px;margin:16px auto}
-.tile{position:relative;aspect-ratio:1;border-radius:15px;overflow:hidden;background:#e7e3df;touch-action:none}
-.under{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:25px;font-weight:bold}
+.board{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:9px;max-width:390px;margin:16px auto
+}
+.tile{
+ position:relative;aspect-ratio:1;border-radius:15px;
+ overflow:hidden;background:#e7e3df;touch-action:none
+}
+.under{
+ position:absolute;inset:0;display:flex;
+ align-items:center;justify-content:center;
+ flex-direction:column;font-size:25px;font-weight:bold
+}
 .under small{font-size:11px}
 .boy{background:var(--green);color:var(--greenInk)}
 .girl{background:var(--purple);color:var(--purpleInk)}
-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+canvas{
+ position:absolute;inset:0;width:100%;height:100%;
+ touch-action:none
+}
 .counter{display:flex;justify-content:space-between;font-weight:bold}
-.message{text-align:center;min-height:75px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:14px;border-radius:14px;background:#f8f4ef}
+.message{
+ text-align:center;min-height:75px;display:flex;
+ align-items:center;justify-content:center;
+ flex-direction:column;padding:14px;
+ border-radius:14px;background:#f8f4ef
+}
 button,input,select{font:inherit}
-button{border:0;border-radius:12px;padding:12px 16px;font-weight:bold;cursor:pointer;background:#75604f;color:white}
+button{
+ border:0;border-radius:12px;padding:12px 16px;
+ font-weight:bold;cursor:pointer;background:#75604f;color:white
+}
 .secondary{background:#eee7e0;color:#594b40}
 .row{display:flex;gap:9px;margin-top:12px}
 .row button{flex:1}
 label{display:block;font-size:13px;font-weight:bold;margin:12px 0 5px}
-input,select{width:100%;padding:11px;border:1px solid #eadfd6;border-radius:10px;background:white}
+input,select{
+ width:100%;padding:11px;border:1px solid #eadfd6;
+ border-radius:10px;background:white
+}
 .hidden{display:none!important}
-.admin-link{display:block;margin:18px auto;background:none;color:#81766e;text-decoration:underline}
+.admin-link{
+ display:block;margin:18px auto;background:none;
+ color:#81766e;text-decoration:underline
+}
 .notice{text-align:center;color:#81766e;font-size:12px}
-#celebration{position:fixed;inset:0;z-index:20;background:#211a20eF;display:flex;align-items:center;justify-content:center;padding:20px}
-.celebration-card{width:100%;max-width:450px;text-align:center;border-radius:28px;padding:35px 20px;animation:pop .7s ease}
-.celebration-card.boy{background:linear-gradient(145deg,#e5f7e9,#bce6c9);color:#226b43}
-.celebration-card.girl{background:linear-gradient(145deg,#f7edff,#e4cafa);color:#70449a}
+#celebration{
+ position:fixed;inset:0;z-index:20;
+ background:#211a20ef;display:flex;
+ align-items:center;justify-content:center;padding:20px;
+ overflow:hidden
+}
+.celebration-card{
+ width:100%;max-width:450px;text-align:center;
+ border-radius:28px;padding:35px 20px;
+ animation:pop .7s ease;position:relative;z-index:2
+}
+.celebration-card.boy{
+ background:linear-gradient(145deg,#e5f7e9,#bce6c9);
+ color:#226b43
+}
+.celebration-card.girl{
+ background:linear-gradient(145deg,#f7edff,#e4cafa);
+ color:#70449a
+}
 .celebration-card h2{font-family:Georgia,serif;font-size:40px}
 .big-heart{font-size:65px;animation:pulse 1s infinite}
 .result{font-family:Georgia,serif;font-size:30px;font-weight:bold}
-.confetti{position:absolute;top:-30px;font-size:25px;animation:fall 3s linear forwards;pointer-events:none}
-@keyframes pop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+.confetti{
+ position:absolute;top:-30px;font-size:25px;
+ animation:fall 3s linear forwards;pointer-events:none
+}
+@keyframes pop{
+ from{transform:scale(.5);opacity:0}
+ to{transform:scale(1);opacity:1}
+}
 @keyframes pulse{50%{transform:scale(1.2)}}
-@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(720deg);opacity:0}
+}
 </style>
 </head>
 <body>
 <main>
 <header class="hero">
-<div>♡</div>
-<h1>Benício ou Luiza?</h1>
-<p>Raspe os quadradinhos e descubra a surpresa!</p>
+ <div>♡</div>
+ <h1>Benício ou Luiza?</h1>
+ <p>Raspe os quadradinhos e descubra a surpresa!</p>
 </header>
 
 <section id="guest">
-<div class="card">
-<div class="counter"><span>Encontre a sequência secreta</span><span id="count">0 de 9</span></div>
-<p class="muted">Raspe os quadradinhos. Ao completar a sequência secreta, o bebê será revelado! ❤️</p>
-<div id="board" class="board"></div>
-<div id="message" class="message">A surpresa está escondida! 💚💜</div>
-<div class="row"><button class="secondary" id="resetGuest">Recomeçar cartela</button></div>
-</div>
+ <div class="card">
+  <div class="counter">
+   <span>Encontre a sequência secreta</span>
+   <span id="count">0 de 9</span>
+  </div>
+  <p class="muted">
+   Raspe os quadradinhos. Ao completar a sequência secreta,
+   o bebê será revelado! ❤️
+  </p>
+  <div id="board" class="board"></div>
+  <div id="message" class="message">
+   A surpresa está escondida! 💚💜
+  </div>
+  <div class="row">
+   <button class="secondary" id="resetGuest">Recomeçar cartela</button>
+  </div>
+ </div>
 </section>
 
 <section id="admin" class="hidden">
-<div class="card">
-<h2>Área dos organizadores</h2>
-<button class="secondary" id="logout">Sair</button>
-<label for="gender">Resultado do chá revelação</label>
-<select id="gender">
-<option value="boy">💚 Benício — menino</option>
-<option value="girl">💜 Luiza — menina</option>
-</select>
-<label for="line">Sequência secreta</label>
-<select id="line">
-<option value="0">Primeira linha</option>
-<option value="1">Segunda linha</option>
-<option value="2">Terceira linha</option>
-<option value="3">Primeira coluna</option>
-<option value="4">Segunda coluna</option>
-<option value="5">Terceira coluna</option>
-<option value="6">Diagonal principal</option>
-<option value="7">Diagonal inversa</option>
-</select>
-<div class="row"><button id="save">Salvar resultado secreto</button></div>
-<p id="adminStatus" class="muted"></p>
-</div>
+ <div class="card">
+  <h2>Área dos organizadores</h2>
+  <button class="secondary" id="logout">Sair</button>
+
+  <label for="gender">Resultado do chá revelação</label>
+  <select id="gender">
+   <option value="boy">💚 Benício — menino</option>
+   <option value="girl">💜 Luiza — menina</option>
+  </select>
+
+  <label for="line">Sequência secreta</label>
+  <select id="line">
+   <option value="0">Primeira linha</option>
+   <option value="1">Segunda linha</option>
+   <option value="2">Terceira linha</option>
+   <option value="3">Primeira coluna</option>
+   <option value="4">Segunda coluna</option>
+   <option value="5">Terceira coluna</option>
+   <option value="6">Diagonal principal</option>
+   <option value="7">Diagonal inversa</option>
+  </select>
+
+  <div class="row">
+   <button id="save">Salvar resultado secreto</button>
+  </div>
+  <p id="adminStatus" class="muted"></p>
+ </div>
 </section>
 
-<button class="admin-link" id="adminLink">Acesso dos organizadores</button>
+<button class="admin-link" id="adminLink">
+ Acesso dos organizadores
+</button>
 <p class="notice">Feito com carinho para esse momento especial. ❤️</p>
 </main>
 
 <div id="celebration" class="hidden"></div>
 
 <script>
-const $=s=>document.querySelector(s);
-const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-let revealed=new Map(),finished=false,password=null,sessionId=crypto.randomUUID();
+const $ = s => document.querySelector(s);
+
+const lines = [
+ [0,1,2],[3,4,5],[6,7,8],
+ [0,3,6],[1,4,7],[2,5,8],
+ [0,4,8],[2,4,6]
+];
+
+let revealed = new Map();
+let finished = false;
+let password = null;
+let sessionId = crypto.randomUUID();
 
 async function api(body){
- const r=await fetch('/.netlify/functions/game',{
-  method:'POST',headers:{'Content-Type':'application/json'},
+ const r = await fetch('/.netlify/functions/game',{
+  method:'POST',
+  headers:{'Content-Type':'application/json'},
   body:JSON.stringify(body)
  });
- const d=await r.json().catch(()=>({error:'Resposta inválida'}));
- if(!r.ok)throw new Error(d.error||'Erro na comunicação');
+ const d = await r.json().catch(()=>({error:'Resposta inválida'}));
+ if(!r.ok) throw new Error(d.error || 'Erro na comunicação');
  return d;
 }
 
@@ -115,153 +206,260 @@ function showAdmin(){
  $('#admin').classList.remove('hidden');
  $('#adminLink').classList.add('hidden');
 }
+
 function showGuest(){
  $('#admin').classList.add('hidden');
  $('#guest').classList.remove('hidden');
  $('#adminLink').classList.remove('hidden');
 }
 
-$('#adminLink').onclick=async()=>{
- const p=prompt('Digite a senha dos organizadores:');
- if(!p)return;
+$('#adminLink').onclick = async()=>{
+ const p = prompt('Digite a senha dos organizadores:');
+ if(!p) return;
  try{
   await api({action:'admin-check',password:p});
-  password=p;showAdmin();
-  $('#adminStatus').textContent='Acesso autorizado.';
- }catch(e){alert(e.message)}
+  password = p;
+  showAdmin();
+  $('#adminStatus').textContent = 'Acesso autorizado.';
+ }catch(e){
+  alert(e.message);
+ }
 };
-$('#logout').onclick=()=>{password=null;showGuest()};
 
-$('#save').onclick=async()=>{
- if(!password)return;
+$('#logout').onclick = ()=>{
+ password = null;
+ showGuest();
+};
+
+$('#save').onclick = async()=>{
+ if(!password) return;
  try{
-  await api({action:'admin-set',password,gender:$('#gender').value,line:Number($('#line').value)});
-  $('#adminStatus').textContent='Resultado salvo com sucesso!';
+  await api({
+   action:'admin-set',
+   password,
+   gender:$('#gender').value,
+   line:Number($('#line').value)
+  });
+  $('#adminStatus').textContent = 'Resultado salvo com sucesso!';
   resetBoard();
- }catch(e){$('#adminStatus').textContent=e.message}
+ }catch(e){
+  $('#adminStatus').textContent = e.message;
+ }
 };
 
 function scratchCanvas(canvas,index){
- const ctx=canvas.getContext('2d');
- const dpr=window.devicePixelRatio||1;
- const rect=canvas.getBoundingClientRect();
- canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;
+ const ctx = canvas.getContext('2d');
+ const dpr = window.devicePixelRatio || 1;
+ const rect = canvas.getBoundingClientRect();
+
+ canvas.width = rect.width*dpr;
+ canvas.height = rect.height*dpr;
  ctx.scale(dpr,dpr);
- const g=ctx.createLinearGradient(0,0,rect.width,rect.height);
- g.addColorStop(0,'#bdb9b5');g.addColorStop(.5,'#f0eeeb');g.addColorStop(1,'#aaa6a1');
- ctx.fillStyle=g;ctx.fillRect(0,0,rect.width,rect.height);
- ctx.fillStyle='#706962';ctx.font='bold 11px system-ui';ctx.textAlign='center';
+
+ const g = ctx.createLinearGradient(0,0,rect.width,rect.height);
+ g.addColorStop(0,'#bdb9b5');
+ g.addColorStop(.5,'#f0eeeb');
+ g.addColorStop(1,'#aaa6a1');
+
+ ctx.fillStyle = g;
+ ctx.fillRect(0,0,rect.width,rect.height);
+ ctx.fillStyle = '#706962';
+ ctx.font = 'bold 11px system-ui';
+ ctx.textAlign = 'center';
  ctx.fillText('RASPE AQUI',rect.width/2,rect.height/2+4);
- let drawing=false,last=null;
+
+ let drawing = false;
+ let last = null;
 
  function erase(e){
-  const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
-  ctx.globalCompositeOperation='destination-out';
-  ctx.beginPath();ctx.arc(x,y,19,0,Math.PI*2);ctx.fill();
+  const r = canvas.getBoundingClientRect();
+  const x = e.clientX-r.left;
+  const y = e.clientY-r.top;
+
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.beginPath();
+  ctx.arc(x,y,19,0,Math.PI*2);
+  ctx.fill();
+
   if(last){
-   ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(x,y);
-   ctx.lineWidth=38;ctx.lineCap='round';ctx.stroke();
+   ctx.beginPath();
+   ctx.moveTo(last.x,last.y);
+   ctx.lineTo(x,y);
+   ctx.lineWidth = 38;
+   ctx.lineCap = 'round';
+   ctx.stroke();
   }
-  last={x,y};
+  last = {x,y};
  }
 
  async function stop(){
-  if(!drawing)return;
-  drawing=false;last=null;
-  const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
-  let clear=0,total=0;
+  if(!drawing) return;
+  drawing = false;
+  last = null;
+
+  const data = ctx.getImageData(
+   0,0,canvas.width,canvas.height
+  ).data;
+
+  let clear = 0;
+  let total = 0;
+
   for(let p=3;p<data.length;p+=16){
-   total++;if(data[p]<80)clear++;
+   total++;
+   if(data[p]<80) clear++;
   }
-  if(total&&clear/total>=0.18){
-   canvas.style.pointerEvents='none';
+
+  if(total && clear/total>=0.18){
+   canvas.style.pointerEvents = 'none';
    await reveal(index,canvas);
   }
  }
 
  canvas.addEventListener('pointerdown',e=>{
-  if(finished||revealed.has(index))return;
-  drawing=true;canvas.setPointerCapture(e.pointerId);erase(e);
+  if(finished || revealed.has(index)) return;
+  drawing = true;
+  canvas.setPointerCapture(e.pointerId);
+  erase(e);
  });
- canvas.addEventListener('pointermove',e=>{if(drawing)erase(e)});
+
+ canvas.addEventListener('pointermove',e=>{
+  if(drawing) erase(e);
+ });
+
  canvas.addEventListener('pointerup',stop);
  canvas.addEventListener('pointercancel',stop);
 }
 
 async function reveal(index,canvas){
- if(revealed.has(index)||finished)return;
+ if(revealed.has(index) || finished) return;
+
  try{
-  const d=await api({action:'reveal',index,sessionId});
+  const d = await api({
+   action:'reveal',
+   index,
+   sessionId
+  });
+
   revealed.set(index,d);
-  canvas.style.opacity='0';
-  $('#count').textContent=revealed.size+' de 9';
-  const el=$('#board').children[index].querySelector('.under');
-  el.className='under '+(d.gender==='boy'?'boy':'girl');
-  el.innerHTML='<span>'+(d.gender==='boy'?'💚':'💜')+'</span><small>'+(d.gender==='boy'?'BENÍCIO':'LUIZA')+'</small>';
-  if(d.complete){
-   finished=true;
-   celebrate(d.result);
+  canvas.style.opacity = '0';
+  canvas.style.pointerEvents = 'none';
+
+  $('#count').textContent = revealed.size+' de 9';
+
+  const el = $('#board').children[index].querySelector('.under');
+
+  el.className = 'under '+(d.gender==='boy'?'boy':'girl');
+  el.innerHTML =
+   '<span>'+(d.gender==='boy'?'💚':'💜')+'</span>'+
+   '<small>'+(d.gender==='boy'?'BENÍCIO':'LUIZA')+'</small>';
+
+  // A cartela é construída para ter uma única linha vencedora.
+  // Identifica essa linha quando os três quadrados são revelados.
+  const completedLine = lines.find(line=>
+   line.every(i=>
+    revealed.has(i) &&
+    revealed.get(i).gender === revealed.get(line[0]).gender
+   )
+  );
+
+  if(completedLine){
+   finished = true;
+   celebrate(revealed.get(completedLine[0]).gender);
   }
+
  }catch(e){
-  canvas.style.pointerEvents='auto';
+  canvas.style.pointerEvents = 'auto';
   alert(e.message);
  }
 }
 
 function celebrate(winner){
- const boy=winner==='boy';
- const name=boy?'BENÍCIO':'LUIZA';
- const icon=boy?'💚':'💜';
- const phrase=boy?'Nosso príncipe está chegando!':'Nossa princesa está chegando!';
- const overlay=$('#celebration');
- overlay.className='';
- overlay.innerHTML=`
- <div class="celebration-card ${boy?'boy':'girl'}">
- <div class="big-heart">${icon}</div>
- <p>O grande segredo foi revelado!</p>
- <h2>É ${boy?'O':'A'} ${name}!</h2>
- <p>${phrase}</p>
- <div class="result">Nosso maior amor! ❤️</div>
- <button id="closeCelebration">Continuar</button>
- </div>`;
+ const boy = winner === 'boy';
+ const name = boy ? 'BENÍCIO' : 'LUIZA';
+ const icon = boy ? '💚' : '💜';
+ const phrase = boy
+  ? 'Nosso príncipe está chegando!'
+  : 'Nossa princesa está chegando!';
+
+ const overlay = $('#celebration');
+ overlay.className = '';
+ overlay.innerHTML = `
+  <div class="celebration-card ${boy?'boy':'girl'}">
+   <div class="big-heart">${icon}</div>
+   <p>O grande segredo foi revelado!</p>
+   <h2>É ${boy?'O':'A'} ${name}!</h2>
+   <p>${phrase}</p>
+   <div class="result">Nosso maior amor! ❤️</div>
+   <button id="closeCelebration">Continuar</button>
+  </div>
+ `;
+
  for(let i=0;i<35;i++){
-  const c=document.createElement('span');
-  c.className='confetti';c.textContent=['💚','💜','❤️','✨','🎉'][i%5];
-  c.style.left=Math.random()*100+'%';
-  c.style.animationDelay=Math.random()*1.5+'s';
+  const c = document.createElement('span');
+  c.className = 'confetti';
+  c.textContent = ['💚','💜','❤️','✨','🎉'][i%5];
+  c.style.left = Math.random()*100+'%';
+  c.style.animationDelay = Math.random()*1.5+'s';
   overlay.appendChild(c);
  }
- $('#closeCelebration').onclick=()=>overlay.classList.add('hidden');
- $('#message').innerHTML='<div class="result">É '+(boy?'O BENÍCIO! 💚':'A LUIZA! 💜')+'</div><b>'+phrase+'</b><span>Nosso maior amor! ❤️</span>';
+
+ $('#closeCelebration').onclick = ()=>{
+  overlay.classList.add('hidden');
+ };
+
+ $('#message').innerHTML =
+  '<div class="result">É '+(boy?'O BENÍCIO! 💚':'A LUIZA! 💜')+'</div>'+
+  '<b>'+phrase+'</b><span>Nosso maior amor! ❤️</span>';
 }
 
 function resetBoard(){
- sessionId=crypto.randomUUID();revealed.clear();finished=false;
- $('#count').textContent='0 de 9';
- $('#message').textContent='A surpresa está escondida! 💚💜';
- $('#message').className='message';$('#message').style='';
- $('#celebration').className='hidden';$('#celebration').innerHTML='';
- $('#board').innerHTML='';
+ sessionId = crypto.randomUUID();
+ revealed.clear();
+ finished = false;
+
+ $('#count').textContent = '0 de 9';
+ $('#message').textContent = 'A surpresa está escondida! 💚💜';
+ $('#message').className = 'message';
+ $('#message').style = '';
+
+ $('#celebration').className = 'hidden';
+ $('#celebration').innerHTML = '';
+ $('#board').innerHTML = '';
+
  for(let i=0;i<9;i++){
-  const tile=document.createElement('div');tile.className='tile';
-  const under=document.createElement('div');under.className='under';
-  under.innerHTML='<span>♡</span><small>SEGREDO</small>';
-  const c=document.createElement('canvas');
-  tile.append(under,c);$('#board').append(tile);
+  const tile = document.createElement('div');
+  tile.className = 'tile';
+
+  const under = document.createElement('div');
+  under.className = 'under';
+  under.innerHTML = '<span>♡</span><small>SEGREDO</small>';
+
+  const c = document.createElement('canvas');
+
+  tile.append(under,c);
+  $('#board').append(tile);
+
   requestAnimationFrame(()=>scratchCanvas(c,i));
  }
 }
-$('#resetGuest').onclick=resetBoard;
+
+$('#resetGuest').onclick = resetBoard;
 
 (async()=>{
  try{
-  const r=await fetch('/.netlify/functions/game?action=status');
-  const d=await r.json();
-  if(!d.configured)$('#message').textContent='Jogo ainda não configurado pelos organizadores.';
+  const r = await fetch('/.netlify/functions/game?action=status');
+  const d = await r.json();
+
+  if(!d.configured){
+   $('#message').textContent =
+    'Jogo ainda não configurado pelos organizadores.';
+  }
  }catch(e){
-  $('#message').textContent='Não foi possível conectar ao jogo. Atualize a página.';
+  $('#message').textContent =
+   'Não foi possível conectar ao jogo. Atualize a página.';
  }
 })();
+
 resetBoard();
 </script>
 </body>
